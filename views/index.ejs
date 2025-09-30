@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express NoteApp</title>
+  <link rel="'stylesheet" href="/stylesheets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+  <h1 class="text-3xl font-bold underline  text-center ">This is a notes app</h1>
+
+  <form class="flex flex-col w-1/2 m-auto mt-10  " action="/create" method="POST">
+    <input type="text" id="title" placeholder="title" name="title" class="border border-black p-2 m-2 rounded">
+    <br>
+    <textarea id="details" placeholder="details" name="details" class="border border-black p-2 m-2 rounded"></textarea>
+    <br>
+    <button type="submit" id="submit" class="bg-blue-500 text-white p-2 rounded">Submit</button>
+  </form>
+
+
+
+  <div class="container mx-auto mt-10 px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% files.forEach(function(file){ %>
+        <div class="border border-gray-200 rounded-lg shadow hover:shadow-lg transition duration-300 p-5 bg-white">
+          <h2 class="font-bold text-lg mb-3 text-gray-800 truncate">
+            <%= file %>
+          </h2>
+
+          <div class="flex space-x-3">
+            <a href="/file/<%= file %>"
+              class="px-3 py-1 text-sm bg-blue-500 text-white rounded hover:bg-blue-600 transition">
+              Read More
+            </a>
+            <a href="/edit/<%= file %>"
+              class="px-3 py-1 text-sm bg-green-500 text-white rounded hover:bg-green-600 transition">
+              Edit
+            </a>
+          </div>
+        </div>
+        <% }) %>
+    </div>
+  </div>
+
+
+
+  <script src="/javascripts/script.js"></script>
+</body>
+
+</html>
